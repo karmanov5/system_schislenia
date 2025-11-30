@@ -1,0 +1,466 @@
+<html lang="ru"><head>
+
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Системы Счисления: Полный Урок</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="css/icons.css" rel="stylesheet">
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            dark: '#0f172a',
+                            panel: '#1e293b',
+                            accent: '#38bdf8',
+                            success: '#34d399',
+                            danger: '#f87171'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0f172a; color: #e2e8f0; }
+        .bit-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .bit-btn.active { background-color: #38bdf8; box-shadow: 0 0 15px rgba(56, 189, 248, 0.5); border-color: #38bdf8; color: #0f172a; }
+        .input-dark { background-color: #0f172a; border-color: #334155; }
+        .input-dark:focus { border-color: #38bdf8; outline: none; ring: 2px solid rgba(56, 189, 248, 0.2); }
+        
+        .method-step { opacity: 0; transform: translateY(10px); animation: fadeInUp 0.5s forwards; }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        
+        /* Arrow Animation for Division Visualizer */
+        .arrow-path {
+            stroke-dasharray: 60;
+            stroke-dashoffset: 60;
+            animation: dash 1s ease-out forwards 0.5s;
+        }
+        @keyframes dash { to { stroke-dashoffset: 0; } }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-right-8{right:-2rem}.bottom-1\/2{bottom:50%}.left-1\/2{left:50%}.top-0{top:0px}.top-1\/2{top:50%}.z-0{z-index:0}.z-10{z-index:10}.z-50{z-index:50}.z-\[100\]{z-index:100}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1 / 1}.h-full{height:100%}.max-h-64{max-height:16rem}.min-h-screen{min-height:100vh}.w-32{width:8rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.flex-grow{flex-grow:1}.origin-bottom{transform-origin:bottom}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-90{--tw-rotate:90deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-8{grid-template-columns:repeat(8, minmax(0, 1fr))}.grid-cols-\[1fr_40px\]{grid-template-columns:1fr 40px}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-blue-800{--tw-border-opacity:1;border-color:rgb(30 64 175 / var(--tw-border-opacity, 1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.bg-blue-500\/5{background-color:rgb(59 130 246 / 0.05)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-blue-900\/30{background-color:rgb(30 58 138 / 0.3)}.bg-cyber-dark\/90{background-color:rgb(15 23 42 / 0.9)}.bg-cyber-panel{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-cyber-panel\/80{background-color:rgb(30 41 59 / 0.8)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/50{background-color:rgb(30 41 59 / 0.5)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-blue-400{--tw-gradient-from:#60a5fa var(--tw-gradient-from-position);--tw-gradient-to:rgb(96 165 250 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyber-dark\/80{--tw-gradient-from:rgb(15 23 42 / 0.8) var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-cyber-dark{--tw-gradient-to:#0f172a var(--tw-gradient-to-position)}.to-emerald-400{--tw-gradient-to:#34d399 var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.object-cover{object-fit:cover}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-center{text-align:center}.font-mono{font-family:JetBrains Mono, monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-widest{letter-spacing:0.1em}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-cyber-accent{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-pink-400{--tw-text-opacity:1;color:rgb(244 114 182 / var(--tw-text-opacity, 1))}.text-pink-500{--tw-text-opacity:1;color:rgb(236 72 153 / var(--tw-text-opacity, 1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21 / var(--tw-text-opacity, 1))}.opacity-20{opacity:0.2}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.blur-\[100px\]{--tw-blur:blur(100px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_0_5px_rgba\(52\2c 211\2c 153\2c 0\.5\)\]{--tw-drop-shadow:drop-shadow(0 0 5px rgba(52,211,153,0.5));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-blue-500:hover{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.hover\:border-purple-500:hover{--tw-border-opacity:1;border-color:rgb(168 85 247 / var(--tw-border-opacity, 1))}.hover\:border-slate-500:hover{--tw-border-opacity:1;border-color:rgb(100 116 139 / var(--tw-border-opacity, 1))}.hover\:border-yellow-500:hover{--tw-border-opacity:1;border-color:rgb(234 179 8 / var(--tw-border-opacity, 1))}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21 / var(--tw-text-opacity, 1))}@media (min-width: 768px){.md\:flex{display:flex}.md\:h-16{height:4rem}.md\:w-16{width:4rem}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:gap-4{gap:1rem}.md\:text-6xl{font-size:3.75rem;line-height:1}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen flex flex-col relative">
+<!-- Header -->
+<header class="border-b border-slate-800 bg-cyber-panel/80 backdrop-blur-md sticky top-0 z-50">
+<div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-cyber-accent text-3xl">terminal</span>
+<div>
+<h1 class="font-bold text-lg leading-tight">Информатика <span class="text-cyber-accent">10</span></h1>
+<p class="text-xs text-slate-400">Системы счисления</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-6 text-sm font-medium text-slate-400">
+<a class="hover:text-white transition-colors" href="#theory-direct">В Десятичную</a>
+<a class="hover:text-white transition-colors" href="#theory-reverse">Из Десятичной</a>
+<a class="hover:text-white transition-colors" href="#playground">Лаборатория</a>
+<a class="hover:text-white transition-colors" href="#quiz">Тест</a>
+</nav>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative overflow-hidden py-16 px-4">
+<div class="absolute inset-0 z-0 opacity-20">
+<img alt="Binary Background" class="w-full h-full object-cover" src="data:image/svg+xml;base64,IDxzdmcgd2lkdGg9IjEwMjQiIGhlaWdodD0iMTAyNCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+IDxkZWZzPiA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSItMTAwJSIgeTE9IjAiIHgyPSIwIiB5Mj0iMCI+IDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2IwYjBiMCIvPiA8c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZjBmMGYwIi8+IDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2IwYjBiMCIvPiA8YW5pbWF0ZVRyYW5zZm9ybSBpZD0iYSIgYXR0cmlidXRlTmFtZT0iZ3JhZGllbnRUcmFuc2Zvcm0iIHR5cGU9InRyYW5zbGF0ZSIgZnJvbT0iMCIgdG89IjIiIGR1cj0iMXMiIGJlZ2luPSIwcyIvPiA8YW5pbWF0ZVRyYW5zZm9ybSBpZD0iYiIgYXR0cmlidXRlTmFtZT0iZ3JhZGllbnRUcmFuc2Zvcm0iIHR5cGU9InRyYW5zbGF0ZSIgZnJvbT0iMCIgdG89IjIiIGR1cj0iMS41cyIgYmVnaW49ImEuZW5kIi8+IDxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9ImdyYWRpZW50VHJhbnNmb3JtIiB0eXBlPSJ0cmFuc2xhdGUiIGZyb209IjAiIHRvPSIyIiBkdXI9IjJzIiBiZWdpbj0iYi5lbmQiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+IDwvbGluZWFyR3JhZGllbnQ+IDwvZGVmcz4gPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9InVybCgjZykiLz4gPC9zdmc+IA==" style="aspect-ratio: 16/9">
+<div class="absolute inset-0 bg-gradient-to-b from-cyber-dark/80 to-cyber-dark"></div>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto text-center">
+<span class="inline-block py-1 px-3 rounded-full bg-blue-900/30 border border-blue-800 text-blue-300 text-xs font-mono mb-4">Тема урока: Кодирование информации</span>
+<h1 class="text-4xl md:text-6xl font-bold mb-6 tracking-tight">Математика Машин: <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Системы счисления</span></h1>
+<p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+                Разберем анатомию цифровых данных: как переводить числа туда и обратно, почему 255 это FF и как компьютер считает на пальцах (но только на двух).
+            </p>
+</div>
+</section>
+<!-- Theory Part 1: To Decimal -->
+<section class="max-w-6xl mx-auto px-4 py-12 border-b border-slate-800" id="theory-direct">
+<h2 class="text-2xl font-bold mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-500">arrow_forward</span> Перевод В Десятичную систему
+        </h2>
+<p class="text-slate-400 mb-6 max-w-3xl">Любое число в позиционной системе счисления можно представить как сумму степеней основания. Это называется <strong>развернутой формой записи</strong>.</p>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Binary Theory -->
+<div class="bg-cyber-panel p-6 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Из Двоичной (2 → 10)</h3>
+</div>
+<p class="text-slate-400 text-sm mb-4">Умножаем каждую цифру на 2 в степени её разряда (справа налево, начиная с 0).</p>
+<div class="mt-4 p-3 bg-slate-900 rounded font-mono text-xs text-emerald-400">
+                    1011<sub>2</sub> = <br>
+                    1*2³ + 0*2² + 1*2¹ + 1*2⁰ = <br>
+                    8 + 0 + 2 + 1 = <strong>11</strong><sub>10</sub>
+</div>
+</div>
+<!-- Octal Theory -->
+<div class="bg-cyber-panel p-6 rounded-xl border border-slate-700 hover:border-purple-500 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-white group-hover:text-purple-400 transition-colors">Из Восьмеричной (8 → 10)</h3>
+</div>
+<p class="text-slate-400 text-sm mb-4">Умножаем каждую цифру на 8 в степени её разряда.</p>
+<div class="mt-4 p-3 bg-slate-900 rounded font-mono text-xs text-purple-400">
+                    75<sub>8</sub> = <br>
+                    7*8¹ + 5*8⁰ = <br>
+                    56 + 5 = <strong>61</strong><sub>10</sub>
+</div>
+</div>
+<!-- Hex Theory -->
+<div class="bg-cyber-panel p-6 rounded-xl border border-slate-700 hover:border-yellow-500 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-white group-hover:text-yellow-400 transition-colors">Из Шестнадцатеричной (16 → 10)</h3>
+</div>
+<p class="text-slate-400 text-sm mb-4">Умножаем на 16 в степени разряда. Буквы заменяем: A=10 ... F=15.</p>
+<div class="mt-4 p-3 bg-slate-900 rounded font-mono text-xs text-yellow-400">
+                    1F<sub>16</sub> = <br>
+                    1*16¹ + 15*16⁰ = <br>
+                    16 + 15 = <strong>31</strong><sub>10</sub>
+</div>
+</div>
+</div>
+</section>
+<!-- Theory Part 2: From Decimal (The Algorithm) -->
+<section class="max-w-6xl mx-auto px-4 py-12" id="theory-reverse">
+<h2 class="text-2xl font-bold mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-pink-500">arrow_back</span> Перевод ИЗ Десятичной системы
+        </h2>
+<div class="grid md:grid-cols-2 gap-8 items-start">
+<div>
+<p class="text-slate-300 mb-4 leading-relaxed">
+                    Чтобы перевести число из десятичной системы в любую другую (с основанием N), нужно использовать <strong>метод последовательного деления</strong>.
+                </p>
+<ol class="list-decimal list-inside space-y-3 text-slate-400 bg-slate-800/50 p-6 rounded-xl border border-slate-700">
+<li>Делим число на основание новой системы (N) нацело.</li>
+<li>Записываем <strong>остаток</strong> — это будет цифра нового числа.</li>
+<li>Берем полученное <strong>частное</strong> и снова делим на N.</li>
+<li>Повторяем, пока частное не станет равно 0.</li>
+<li><strong class="text-emerald-400">ВАЖНО:</strong> Записываем все полученные остатки в обратном порядке (снизу вверх).</li>
+</ol>
+</div>
+<!-- Visual Division Tool -->
+<div class="bg-cyber-panel p-6 rounded-xl border border-slate-700 shadow-xl">
+<h3 class="font-bold text-white mb-4">Визуализатор деления</h3>
+<div class="flex flex-wrap gap-4 mb-4">
+<input class="bg-slate-900 border border-slate-600 rounded px-3 py-2 w-32 font-mono text-white focus:outline-none focus:border-blue-500" id="div-num" placeholder="Число (10)" type="number" value="25">
+<select class="bg-slate-900 border border-slate-600 rounded px-3 py-2 font-mono text-white focus:outline-none focus:border-blue-500" id="div-base">
+<option value="2">в Двоичную (2)</option>
+<option value="8">в Восьмеричную (8)</option>
+<option value="16">в Шестнадцатеричную (16)</option>
+</select>
+<button class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded font-medium transition-colors" onclick="visualizeDivision()">Показать</button>
+</div>
+<!-- Visualization Area with Arrow -->
+<div class="grid grid-cols-[1fr_40px] gap-2 items-stretch" id="visual-container">
+<!-- Steps Column -->
+<div class="space-y-2 font-mono text-sm max-h-64 overflow-y-auto p-2 bg-slate-900 rounded border border-slate-800 relative" id="division-steps">
+<div class="text-slate-500 italic">Нажмите "Показать", чтобы увидеть процесс...</div>
+</div>
+<!-- Arrow Column (Hidden initially) -->
+<div class="hidden flex-col justify-end items-center relative" id="arrow-col">
+<!-- Arrow Label -->
+<div class="absolute -right-8 bottom-1/2 transform rotate-90 text-[10px] text-slate-400 whitespace-nowrap origin-bottom">Записываем</div>
+<!-- SVG Arrow -->
+<svg class="w-full h-full text-emerald-500 drop-shadow-[0_0_5px_rgba(52,211,153,0.5)]" preserveAspectRatio="none" viewBox="0 0 20 100">
+<!-- Vertical Line -->
+<line class="arrow-path" stroke="currentColor" stroke-linecap="round" stroke-width="2" x1="10" x2="10" y1="95" y2="5"></line>
+<!-- Arrowhead -->
+<path class="arrow-path" d="M3 15 L10 5 L17 15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Result -->
+<div class="mt-4 pt-4 border-t border-slate-700 flex justify-between items-center">
+<span class="text-slate-400">Результат:</span>
+<span class="text-xl font-bold text-emerald-400" id="division-result">?</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Playground -->
+<section class="bg-cyber-panel border-y border-slate-800 py-16" id="playground">
+<div class="max-w-4xl mx-auto px-4">
+<div class="text-center mb-10">
+<h2 class="text-3xl font-bold mb-2">Лаборатория Байта</h2>
+<p class="text-slate-400">Нажимайте на ячейки (биты), чтобы понять, как формируется число. Это визуализация одного Байта (8 бит).</p>
+</div>
+<div class="bg-slate-900 rounded-2xl p-8 border border-slate-700 shadow-2xl relative overflow-hidden">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-blue-500/5 blur-[100px] pointer-events-none"></div>
+<!-- Bits -->
+<div class="grid grid-cols-8 gap-2 md:gap-4 mb-8 relative z-10">
+<!-- Bit 7 -->
+<div class="flex flex-col items-center gap-2"><span class="text-xs text-slate-500 font-mono">128</span><button class="bit-btn w-full aspect-square md:w-16 md:h-16 rounded-lg border-2 border-slate-600 bg-slate-800 text-2xl font-mono text-slate-400 flex items-center justify-center hover:border-slate-500" id="bit-7" onclick="toggleBit(7)">0</button><span class="text-[10px] text-slate-600 font-mono">2⁷</span></div>
+<!-- Bit 6 -->
+<div class="flex flex-col items-center gap-2"><span class="text-xs text-slate-500 font-mono">64</span><button class="bit-btn w-full aspect-square md:w-16 md:h-16 rounded-lg border-2 border-slate-600 bg-slate-800 text-2xl font-mono text-slate-400 flex items-center justify-center hover:border-slate-500" id="bit-6" onclick="toggleBit(6)">0</button><span class="text-[10px] text-slate-600 font-mono">2⁶</span></div>
+<!-- Bit 5 -->
+<div class="flex flex-col items-center gap-2"><span class="text-xs text-slate-500 font-mono">32</span><button class="bit-btn w-full aspect-square md:w-16 md:h-16 rounded-lg border-2 border-slate-600 bg-slate-800 text-2xl font-mono text-slate-400 flex items-center justify-center hover:border-slate-500" id="bit-5" onclick="toggleBit(5)">0</button><span class="text-[10px] text-slate-600 font-mono">2⁵</span></div>
+<!-- Bit 4 -->
+<div class="flex flex-col items-center gap-2"><span class="text-xs text-slate-500 font-mono">16</span><button class="bit-btn w-full aspect-square md:w-16 md:h-16 rounded-lg border-2 border-slate-600 bg-slate-800 text-2xl font-mono text-slate-400 flex items-center justify-center hover:border-slate-500" id="bit-4" onclick="toggleBit(4)">0</button><span class="text-[10px] text-slate-600 font-mono">2⁴</span></div>
+<!-- Bit 3 -->
+<div class="flex flex-col items-center gap-2"><span class="text-xs text-slate-500 font-mono">8</span><button class="bit-btn w-full aspect-square md:w-16 md:h-16 rounded-lg border-2 border-slate-600 bg-slate-800 text-2xl font-mono text-slate-400 flex items-center justify-center hover:border-slate-500" id="bit-3" onclick="toggleBit(3)">0</button><span class="text-[10px] text-slate-600 font-mono">2³</span></div>
+<!-- Bit 2 -->
+<div class="flex flex-col items-center gap-2"><span class="text-xs text-slate-500 font-mono">4</span><button class="bit-btn w-full aspect-square md:w-16 md:h-16 rounded-lg border-2 border-slate-600 bg-slate-800 text-2xl font-mono text-slate-400 flex items-center justify-center hover:border-slate-500" id="bit-2" onclick="toggleBit(2)">0</button><span class="text-[10px] text-slate-600 font-mono">2²</span></div>
+<!-- Bit 1 -->
+<div class="flex flex-col items-center gap-2"><span class="text-xs text-slate-500 font-mono">2</span><button class="bit-btn w-full aspect-square md:w-16 md:h-16 rounded-lg border-2 border-slate-600 bg-slate-800 text-2xl font-mono text-slate-400 flex items-center justify-center hover:border-slate-500" id="bit-1" onclick="toggleBit(1)">0</button><span class="text-[10px] text-slate-600 font-mono">2¹</span></div>
+<!-- Bit 0 -->
+<div class="flex flex-col items-center gap-2"><span class="text-xs text-slate-500 font-mono">1</span><button class="bit-btn w-full aspect-square md:w-16 md:h-16 rounded-lg border-2 border-slate-600 bg-slate-800 text-2xl font-mono text-slate-400 flex items-center justify-center hover:border-slate-500" id="bit-0" onclick="toggleBit(0)">0</button><span class="text-[10px] text-slate-600 font-mono">2⁰</span></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-slate-700 relative z-10">
+<div class="text-center">
+<div class="text-xs text-slate-500 uppercase tracking-widest mb-1">Десятичное</div>
+<div class="text-4xl font-mono font-bold text-white" id="display-dec">0</div>
+</div>
+<div class="text-center">
+<div class="text-xs text-slate-500 uppercase tracking-widest mb-1">HEX (16)</div>
+<div class="text-4xl font-mono font-bold text-yellow-400" id="display-hex">00</div>
+</div>
+<div class="text-center">
+<div class="text-xs text-slate-500 uppercase tracking-widest mb-1">Расчет</div>
+<div class="text-sm font-mono text-emerald-400 mt-2" id="display-calc">0</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quiz Section (Expanded) -->
+<section class="max-w-4xl mx-auto px-4 py-16" id="quiz">
+<h2 class="text-2xl font-bold mb-8 text-center flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-emerald-400">psychology</span> Проверка знаний
+        </h2>
+<div class="grid md:grid-cols-2 gap-6">
+<!-- Q1 -->
+<div class="bg-slate-900 p-6 rounded-lg border border-slate-700">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-mono text-blue-400">Перевод</span>
+<span class="text-xs text-slate-500">Уровень: Легкий</span>
+</div>
+<p class="text-lg font-medium mb-4">1. Переведите <span class="font-mono text-white">10101</span><sub>2</sub> в десятичную.</p>
+<div class="flex gap-2">
+<input class="bg-slate-800 border border-slate-600 rounded px-3 py-2 text-white font-mono w-full focus:outline-none focus:border-blue-500" id="q1-input" placeholder="Ответ" type="text">
+<button class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded font-medium transition-colors" onclick="checkQuiz(1, '21')">OK</button>
+</div>
+<p class="mt-2 text-sm hidden" id="q1-result"></p>
+</div>
+<!-- Q2 -->
+<div class="bg-slate-900 p-6 rounded-lg border border-slate-700">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-mono text-yellow-400">Перевод</span>
+<span class="text-xs text-slate-500">Уровень: Средний</span>
+</div>
+<p class="text-lg font-medium mb-4">2. Чему равно <span class="font-mono text-white">1A</span><sub>16</sub> в десятичной?</p>
+<div class="flex gap-2">
+<input class="bg-slate-800 border border-slate-600 rounded px-3 py-2 text-white font-mono w-full focus:outline-none focus:border-blue-500" id="q2-input" placeholder="Ответ" type="text">
+<button class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded font-medium transition-colors" onclick="checkQuiz(2, '26')">OK</button>
+</div>
+<p class="mt-2 text-sm hidden" id="q2-result"></p>
+</div>
+<!-- Q3 -->
+<div class="bg-slate-900 p-6 rounded-lg border border-slate-700">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-mono text-purple-400">Обратный перевод</span>
+<span class="text-xs text-slate-500">Уровень: Средний</span>
+</div>
+<p class="text-lg font-medium mb-4">3. Переведите <span class="font-mono text-white">64</span><sub>10</sub> в восьмеричную.</p>
+<div class="flex gap-2">
+<input class="bg-slate-800 border border-slate-600 rounded px-3 py-2 text-white font-mono w-full focus:outline-none focus:border-blue-500" id="q3-input" placeholder="Ответ" type="text">
+<button class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded font-medium transition-colors" onclick="checkQuiz(3, '100')">OK</button>
+</div>
+<p class="mt-2 text-sm hidden" id="q3-result"></p>
+</div>
+<!-- Q4 -->
+<div class="bg-slate-900 p-6 rounded-lg border border-slate-700">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-mono text-emerald-400">Родственные системы</span>
+<span class="text-xs text-slate-500">Уровень: Сложный</span>
+</div>
+<p class="text-lg font-medium mb-4">4. Переведите <span class="font-mono text-white">7</span><sub>8</sub> в двоичную (3 бита).</p>
+<div class="flex gap-2">
+<input class="bg-slate-800 border border-slate-600 rounded px-3 py-2 text-white font-mono w-full focus:outline-none focus:border-blue-500" id="q4-input" placeholder="Ответ" type="text">
+<button class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded font-medium transition-colors" onclick="checkQuiz(4, '111')">OK</button>
+</div>
+<p class="mt-2 text-sm hidden" id="q4-result"></p>
+</div>
+<!-- Q5 -->
+<div class="bg-slate-900 p-6 rounded-lg border border-slate-700">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-mono text-blue-400">Обратный перевод</span>
+<span class="text-xs text-slate-500">Уровень: Средний</span>
+</div>
+<p class="text-lg font-medium mb-4">5. Переведите <span class="font-mono text-white">12</span><sub>10</sub> в двоичную.</p>
+<div class="flex gap-2">
+<input class="bg-slate-800 border border-slate-600 rounded px-3 py-2 text-white font-mono w-full focus:outline-none focus:border-blue-500" id="q5-input" placeholder="Ответ" type="text">
+<button class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded font-medium transition-colors" onclick="checkQuiz(5, '1100')">OK</button>
+</div>
+<p class="mt-2 text-sm hidden" id="q5-result"></p>
+</div>
+<!-- Q6 -->
+<div class="bg-slate-900 p-6 rounded-lg border border-slate-700">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-mono text-pink-400">Логика</span>
+<span class="text-xs text-slate-500">Уровень: Теория</span>
+</div>
+<p class="text-lg font-medium mb-4">6. Сколько бит в 2 Байтах?</p>
+<div class="flex gap-2">
+<input class="bg-slate-800 border border-slate-600 rounded px-3 py-2 text-white font-mono w-full focus:outline-none focus:border-blue-500" id="q6-input" placeholder="Ответ" type="text">
+<button class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded font-medium transition-colors" onclick="checkQuiz(6, '16')">OK</button>
+</div>
+<p class="mt-2 text-sm hidden" id="q6-result"></p>
+</div>
+</div>
+</section>
+</main>
+<footer class="border-t border-slate-800 py-8 text-center text-slate-500 text-sm">
+<p>Для урока информатики 10 класс. Создано с помощью AI &amp; Tailwind CSS.</p>
+</footer>
+<!-- JavaScript Logic -->
+<script>
+    // --- Bit Visualization Logic ---
+    let currentByteValue = 0;
+
+    function toggleBit(index) {
+        const bitVal = Math.pow(2, index);
+        const btn = document.getElementById(`bit-${index}`);
+        
+        const isOn = (currentByteValue & bitVal) !== 0;
+
+        if (isOn) {
+            currentByteValue -= bitVal;
+            btn.classList.remove('active');
+            btn.textContent = '0';
+        } else {
+            currentByteValue += bitVal;
+            btn.classList.add('active');
+            btn.textContent = '1';
+        }
+
+        updateDisplays();
+    }
+
+    function updateDisplays() {
+        document.getElementById('display-dec').textContent = currentByteValue;
+        
+        let hex = currentByteValue.toString(16).toUpperCase();
+        if (hex.length < 2) hex = '0' + hex;
+        document.getElementById('display-hex').textContent = hex;
+
+        let calcText = [];
+        for (let i = 7; i >= 0; i--) {
+            const bitVal = Math.pow(2, i);
+            if ((currentByteValue & bitVal) !== 0) {
+                calcText.push(`2<sup>${i}</sup>`);
+            }
+        }
+        const calcEl = document.getElementById('display-calc');
+        if (calcText.length === 0) {
+            calcEl.innerHTML = "0";
+        } else {
+            calcEl.innerHTML = calcText.join(' + ') + " = " + currentByteValue;
+        }
+    }
+
+    // --- Visual Division Logic ---
+    function visualizeDivision() {
+        const num = parseInt(document.getElementById('div-num').value);
+        const base = parseInt(document.getElementById('div-base').value);
+        const container = document.getElementById('division-steps');
+        const resultEl = document.getElementById('division-result');
+        const arrowCol = document.getElementById('arrow-col');
+        
+        if(isNaN(num) || num < 0) {
+            container.innerHTML = '<div class="text-red-400">Пожалуйста, введите положительное число</div>';
+            arrowCol.classList.add('hidden');
+            arrowCol.classList.remove('flex');
+            return;
+        }
+
+        // Reset
+        arrowCol.classList.remove('hidden');
+        arrowCol.classList.add('flex');
+        
+        // Re-trigger arrow animation
+        const arrowPath = arrowCol.querySelector('.arrow-path');
+        if(arrowPath) {
+            arrowPath.style.animation = 'none';
+            arrowPath.offsetHeight; /* trigger reflow */
+            arrowPath.style.animation = null; 
+        }
+
+        let stepsHTML = '';
+        let current = num;
+        let remainders = [];
+
+        while (current > 0) {
+            let quotient = Math.floor(current / base);
+            let remainder = current % base;
+            
+            // Format for HEX
+            let remainderShow = remainder;
+            if (remainder >= 10) {
+                remainderShow = remainder + " (" + remainder.toString(16).toUpperCase() + ")";
+            }
+
+            // Push remainder
+            remainders.push(remainder.toString(16).toUpperCase());
+
+            stepsHTML += `
+                <div class="method-step flex justify-between border-b border-slate-800 pb-2 mb-2 items-center">
+                    <span class="text-slate-300 font-mono">${current} / ${base} = ${quotient}</span>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-slate-500 hidden sm:inline">остаток</span>
+                        <span class="text-emerald-400 font-bold bg-slate-800 px-3 py-1 rounded border border-slate-700 min-w-[30px] text-center">${remainderShow}</span>
+                    </div>
+                </div>
+            `;
+            
+            current = quotient;
+        }
+
+        if(num === 0) {
+            remainders.push("0");
+            stepsHTML = '<div class="text-slate-400 italic p-4 text-center">0 / ' + base + ' = 0 (Остаток 0)</div>';
+        }
+
+        container.innerHTML = stepsHTML;
+        resultEl.textContent = remainders.reverse().join('');
+    }
+
+    // --- Quiz Logic ---
+    function checkQuiz(id, correctAnswer) {
+        const input = document.getElementById(`q${id}-input`);
+        const result = document.getElementById(`q${id}-result`);
+        
+        const val = input.value.trim().toUpperCase();
+        
+        if (val === correctAnswer) {
+            result.textContent = "Верно! Отличная работа.";
+            result.className = "mt-2 text-sm text-emerald-400 font-bold method-step";
+            result.classList.remove('hidden');
+            input.classList.add('border-emerald-500');
+            input.classList.remove('border-red-500');
+        } else {
+            result.textContent = "Ошибка. Попробуй еще раз.";
+            result.className = "mt-2 text-sm text-red-400 method-step";
+            result.classList.remove('hidden');
+            input.classList.add('border-red-500');
+            input.classList.remove('border-emerald-500');
+        }
+    }
+</script>
+
+</body></html>
